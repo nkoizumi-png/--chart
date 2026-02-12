@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建設業界 詳細組織図・相関図 2025年版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #2980b9;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: linear-gradient(90deg, #3498db, transparent);
+            border-left: 5px solid #2980b9;
+        }
+        
+        .hierarchy-layer {
+            margin-bottom: 40px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .hierarchy-layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .layer-1 { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); }
+        .layer-2 { background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%); }
+        .layer-3 { background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); }
+        .layer-4 { background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%); }
+        .layer-5 { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); }
+        .layer-6 { background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%); }
+        .layer-7 { background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%); }
+        
+        .layer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .layer-title {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .layer-badge {
+            background: rgba(255,255,255,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .layer-description {
+            color: white;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+        
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .company-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .company-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .company-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        
+        .company-info {
+            margin: 8px 0;
+            color: #555;
+        }
+        
+        .company-info strong {
+            color: #2c3e50;
+        }
+        
+        .process-flow {
+            background: #ecf0f1;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .flow-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .flow-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            min-width: 150px;
+            text-align: center;
+            margin: 10px;
+        }
+        
+        .arrow {
+            font-size: 2em;
+            color: #3498db;
+            margin: 0 10px;
+        }
+        
+        .contract-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .contract-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contract-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .contract-detail {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .contract-detail::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+        }
+        
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .matrix-table th {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .matrix-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .matrix-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .challenge-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .challenge-title {
+            font-size: 1.3em;
+            color: #856404;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .solution-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .solution-title {
+            font-size: 1.3em;
+            color: #0c5460;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .trend-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .trend-title {
+            font-size: 1.3em;
+            color: #155724;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .companies-grid {
+                grid-template-columns: 1fr;
+            }
+            .contract-types {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ 建設業界 詳細組織図・相関図</h1>
+        <p class="subtitle">【2025年版】網羅的構造分析 - 階層構造・契約関係・DX課題</p>
+        
+        <!-- 業界概況 -->
+        <div class="section">
+            <h2 class="section-title">📊 業界概況（2024-2025年度）</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2.5em; font-weight: bold;">約75兆円</div>
+                    <div style="font-size: 1.1em; margin-top: 10px;">建設投資額見通し（2025年度）</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2.5em; font-weight: bold;">約48万社</div>
+                    <div style="font-size: 1.1em; margin-top: 10px;">建設業許可業者数（2024年3月末）</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2.5em; font-weight: bold;">約490万人</div>
+                    <div style="font-size: 1.1em; margin-top: 10px;">建設業就業者数</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2.5em; font-weight: bold;">約55%</div>
+                    <div style="font-size: 1.1em; margin-top: 10px;">55歳以上が占める割合（高齢化）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 階層構造 -->
+        <div class="section">
+            <h2 class="section-title">🏢 建設業界の7層階層構造</h2>
+            
+            <!-- 第1層：発注者 -->
+            <div class="hierarchy-layer layer-1">
+                <div class="layer-header">
+                    <div class="layer-title">第1層：発注者（クライアント）</div>
+                    <div class="layer-badge">最上位</div>
+                </div>
+                <div class="layer-description">
+                    <strong>役割：</strong>建設工事を企画・発注し、資金を提供する主体。工事の目的と予算を決定し、元請と直接契約を締結。<br>
+                    <strong>力関係：</strong>最上位の意思決定者だが、2024年以降は建設費高騰により交渉力が相対的に低下傾向。
+                </div>
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">官公庁</div>
+                        <div class="company-info"><strong>国：</strong>国土交通省、防衛省など</div>
+                        <div class="company-info"><strong>地方：</strong>都道府県、市町村</div>
+                        <div class="company-info"><strong>特徴：</strong>公共工事の発注、入札制度、工事標準約款を使用</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">デベロッパー（不動産開発）</div>
+                        <div class="company-info"><strong>大手：</strong>三井不動産、三菱地所、住友不動産、野村不動産、東急不動産</div>
+                        <div class="company-info"><strong>特徴：</strong>大規模再開発、オフィスビル、商業施設、マンション開発</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">民間企業（インフラ）</div>
+                        <div class="company-info"><strong>電力：</strong>東京電力、関西電力など</div>
+                        <div class="company-info"><strong>鉄道：</strong>JR各社、私鉄各社</div>
+                        <div class="company-info"><strong>通信：</strong>NTTグループ</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">一般企業・個人</div>
+                        <div class="company-info"><strong>法人：</strong>工場建設、オフィス、店舗</div>
+                        <div class="company-info"><strong>個人：</strong>注文住宅、リフォーム</div>
+                        <div class="company-info"><strong>特徴：</strong>小規模〜中規模案件が中心</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第2層：スーパーゼネコン -->
+            <div class="hierarchy-layer layer-2">
+                <div class="layer-header">
+                    <div class="layer-title">第2層：スーパーゼネコン（元請）</div>
+                    <div class="layer-badge">売上2兆円超</div>
+                </div>
+                <div class="layer-description">
+                    <strong>役割：</strong>超大型プロジェクトの統括管理。設計から施工まで一貫して請け負い、工程・品質・安全・コストを総合管理。<br>
+                    <strong>力関係：</strong>業界トップ。近年は選別受注により利益率改善。海外展開・不動産開発・再エネなど事業多角化を推進。<br>
+                    <strong>2024-25年トピック：</strong>中野サンプラザ再開発白紙化など、工事費高騰で一部プロジェクト中止。
+                </div>
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">鹿島建設</div>
+                        <div class="company-info"><strong>売上高：</strong>2兆9,118億円（2025年3月期・連結）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約20,000名</div>
+                        <div class="company-info"><strong>強み：</strong>土木工事、ダム、トンネル、海外展開</div>
+                        <div class="company-info"><strong>代表実績：</strong>東京駅丸の内駅舎、羽田空港</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">大林組</div>
+                        <div class="company-info"><strong>売上高：</strong>約2兆6,201億円（2025年3月期・連結）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約18,000名</div>
+                        <div class="company-info"><strong>強み：</strong>超高層ビル、都市開発、環境技術</div>
+                        <div class="company-info"><strong>代表実績：</strong>梅田スカイビル、六本木ヒルズ</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">大成建設</div>
+                        <div class="company-info"><strong>売上高：</strong>約2兆1,542億円（2025年3月期・連結）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約16,000名</div>
+                        <div class="company-info"><strong>強み：</strong>建築・土木バランス、環境配慮型工法</div>
+                        <div class="company-info"><strong>代表実績：</strong>新国立競技場、品川駅改良</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">清水建設</div>
+                        <div class="company-info"><strong>売上高：</strong>約2兆0,733億円（2025年3月期・連結）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約15,500名</div>
+                        <div class="company-info"><strong>強み：</strong>免震技術、医療施設、研究施設</div>
+                        <div class="company-info"><strong>代表実績：</strong>東京ドーム、横浜ランドマークタワー</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">竹中工務店</div>
+                        <div class="company-info"><strong>売上高：</strong>約1兆4,600億円（2024年12月期・非上場）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約13,000名</div>
+                        <div class="company-info"><strong>強み：</strong>高層ビル建築、設計施工一貫</div>
+                        <div class="company-info"><strong>代表実績：</strong>東京タワー、あべのハルカス</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第3層：準大手ゼネコン -->
+            <div class="hierarchy-layer layer-3">
+                <div class="layer-header">
+                    <div class="layer-title">第3層：準大手ゼネコン（元請）</div>
+                    <div class="layer-badge">売上3,000億円〜1兆円</div>
+                </div>
+                <div class="layer-description">
+                    <strong>役割：</strong>中〜大規模工事を統括。専門分野に特化した企業が多く、特定領域で強みを発揮。<br>
+                    <strong>力関係：</strong>スーパーゼネコンに次ぐポジション。特定分野（マンション、設備、土木）で高い競争力。
+                </div>
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">長谷工コーポレーション</div>
+                        <div class="company-info"><strong>売上高：</strong>約1兆1,773億円</div>
+                        <div class="company-info"><strong>従業員数：</strong>約7,500名</div>
+                        <div class="company-info"><strong>強み：</strong>マンション建築トップ、設計施工一貫</div>
+                        <div class="company-info"><strong>平均年収：</strong>約1,057万円</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">インフロニアホールディングス</div>
+                        <div class="company-info"><strong>売上高：</strong>約8,475億円</div>
+                        <div class="company-info"><strong>構成：</strong>前田建設工業、前田道路</div>
+                        <div class="company-info"><strong>強み：</strong>土木・道路舗装</div>
+                        <div class="company-info"><strong>平均年収：</strong>約1,105万円</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">戸田建設</div>
+                        <div class="company-info"><strong>売上高：</strong>約5,000億円規模</div>
+                        <div class="company-info"><strong>強み：</strong>医療施設、文教施設</div>
+                        <div class="company-info"><strong>平均年収：</strong>約900万円台</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">五洋建設</div>
+                        <div class="company-info"><strong>売上高：</strong>約4,800億円規模</div>
+                        <div class="company-info"><strong>強み：</strong>海洋土木、港湾工事、マリコン</div>
+                        <div class="company-info"><strong>特徴：</strong>海上工事のリーディングカンパニー</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">安藤ハザマ</div>
+                        <div class="company-info"><strong>売上高：</strong>約4,500億円規模</div>
+                        <div class="company-info"><strong>強み：</strong>トンネル、ダム（黒部ダム、青函トンネル）</div>
+                        <div class="company-info"><strong>平均年収：</strong>約969万円</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">フジタ</div>
+                        <div class="company-info"><strong>売上高：</strong>約4,000億円規模</div>
+                        <div class="company-info"><strong>強み：</strong>都市開発、環境整備</div>
+                        <div class="company-info"><strong>平均年収：</strong>約926万円</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第4層：サブコン（専門工事業者） -->
+            <div class="hierarchy-layer layer-4">
+                <div class="layer-header">
+                    <div class="layer-title">第4層：サブコン（専門工事業者・一次下請）</div>
+                    <div class="layer-badge">専門技術</div>
+                </div>
+                <div class="layer-description">
+                    <strong>役割：</strong>電気・空調・衛生設備など専門工事を担当。高度な専門技術を持ち、ゼネコンから工事を請け負う。<br>
+                    <strong>力関係：</strong>2024年以降、人手不足と専門技術の希少性により、立場が劇的に強化。「サブコン優位」の状況が出現。<br>
+                    <strong>注目トレンド：</strong>力関係逆転現象。ゼネコンがサブコン確保に苦慮するケースが増加。
+                </div>
+                <div class="companies-grid">
+                    <div class="company-card" style="border: 3px solid #e74c3c;">
+                        <div class="company-name">エクシオグループ（通信設備）</div>
+                        <div class="company-info"><strong>売上高：</strong>約5,948億円（連結）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約15,874名</div>
+                        <div class="company-info"><strong>強み：</strong>通信インフラ、電気設備、グローバル展開</div>
+                        <div class="company-info"><strong>グループ：</strong>100社超</div>
+                    </div>
+                    <div class="company-card" style="border: 3px solid #3498db;">
+                        <div class="company-name">きんでん（電気設備）</div>
+                        <div class="company-info"><strong>売上高：</strong>約4,000億円超</div>
+                        <div class="company-info"><strong>強み：</strong>電気設備工事、関西電力グループ</div>
+                        <div class="company-info"><strong>特徴：</strong>電気設備工事最大手</div>
+                    </div>
+                    <div class="company-card" style="border: 3px solid #3498db;">
+                        <div class="company-name">関電工（電気設備）</div>
+                        <div class="company-info"><strong>売上高：</strong>約3,500億円規模</div>
+                        <div class="company-info"><strong>強み：</strong>東京電力グループ、電力設備</div>
+                    </div>
+                    <div class="company-card" style="border: 3px solid #3498db;">
+                        <div class="company-name">ユアテック（電気設備）</div>
+                        <div class="company-info"><strong>売上高：</strong>約2,273億円（連結）</div>
+                        <div class="company-info"><strong>従業員数：</strong>約3,729名</div>
+                        <div class="company-info"><strong>強み：</strong>東北電力グループ、ODA工事参画</div>
+                    </div>
+                    <div class="company-card" style="border: 3px solid #27ae60;">
+                        <div class="company-name">高砂熱学工業（空調設備）</div>
+                        <div class="company-info"><strong>売上高：</strong>約3,500億円規模</div>
+                        <div class="company-info"><strong>平均年収：</strong>約1,129万円（業界トップクラス）</div>
+                        <div class="company-info"><strong>強み：</strong>空調設備最大手、海外展開</div>
+                    </div>
+                    <div class="company-card" style="border: 3px solid #27ae60;">
+                        <div class="company-name">ダイダン（空調・衛生設備）</div>
+                        <div class="company-info"><strong>売上高：</strong>約2,000億円規模</div>
+                        <div class="company-info"><strong>従業員数：</strong>約1,645名</div>
+                        <div class="company-info"><strong>強み：</strong>ビル空調、医療施設向け空調</div>
+                    </div>
+                    <div class="company-card" style="border: 3px solid #27ae60;">
+                        <div class="company-name">三機工業（空調・プラント）</div>
+                        <div class="company-info"><strong>売上高：</strong>約1,931億円</div>
+                        <div class="company-info"><strong>従業員数：</strong>約2,096名</div>
+                        <div class="company-info"><strong>強み：</strong>三井物産系、環境システム</div>
+                        <div class="company-info"><strong>技術開発費：</strong>年間約14億円</div>
+                    </div>
+                    <div class="company-card" style="border: 3px solid #9b59b6;">
+                        <div class="company-name">新菱冷熱工業（空調）</div>
+                        <div class="company-info"><strong>売上高：</strong>約2,500億円規模</div>
+                        <div class="company-info"><strong>強み：</strong>大規模ビル空調、クリーンルーム</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第5層：中堅ゼネコン -->
+            <div class="hierarchy-layer layer-5">
+                <div class="layer-header">
+                    <div class="layer-title">第5層：中堅ゼネコン・地場ゼネコン</div>
+                    <div class="layer-badge">売上1,000億円〜3,500億円</div>
+                </div>
+                <div class="layer-description">
+                    <strong>役割：</strong>地域密着型の中規模工事を担当。地方公共工事、地域企業の建設需要に対応。<br>
+                    <strong>力関係：</strong>地域での信頼と実績が強み。大手より小回りが利き、地元との関係性が深い。
+                </div>
+                <div class="companies-grid">
+                    <div class="company-card">
+                        <div class="company-name">高松コンストラクショングループ</div>
+                        <div class="company-info"><strong>売上高：</strong>約3,466億円</div>
+                        <div class="company-info"><strong>特徴：</strong>中堅トップクラス</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">東亜建設工業</div>
+                        <div class="company-info"><strong>売上高：</strong>約3,304億円</div>
+                        <div class="company-info"><strong>平均年収：</strong>約974万円</div>
+                        <div class="company-info"><strong>強み：</strong>海洋土木、港湾工事</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">鴻池組</div>
+                        <div class="company-info"><strong>売上高：</strong>約3,250億円</div>
+                        <div class="company-info"><strong>強み：</strong>土木・建築バランス型</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">奥村組</div>
+                        <div class="company-info"><strong>売上高：</strong>約2,500億円規模</div>
+                        <div class="company-info"><strong>平均年収：</strong>約973万円</div>
+                    </div>
+                    <div class="company-card">
+                        <div class="company-name">淺沼組</div>
+                        <div class="company-info"><strong>特徴：</strong>大阪本社、関西圏に強み</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第6層：二次・三次下請 -->
+            <div class="hierarchy-layer layer-6">
+                <div class="layer-header">
+                    <div class="layer-title">第6層：二次下請・三次下請（専門工事業者）</div>
+                    <div class="layer-badge">約19万社</div>
+                </div>
+                <div class="layer-description">
+                    <strong>役割：</strong>サブコンから再委託を受け、より専門的・細分化された工事を実施。内装、配管、塗装、防水、鉄筋など。<br>
+                    <strong>力関係：</strong>下請構造の中位。価格競争が激しく、利益率は相対的に低い。人手不足の影響を最も受けやすい層。<br>
+                    <strong>課題：</strong>重層下請構造により、代金支払いの遅延、利益率の圧迫、書類作成負担増。
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 10px;">
+                    <p><strong>主な業種：</strong></p>
+                    <ul style="margin-left: 30px; color: #2c3e50;">
+                        <li>内装工事（クロス、床、天井）</li>
+                        <li>塗装工事（外壁、内壁）</li>
+                        <li>防水工事（屋上、ベランダ）</li>
+                        <li>配管工事（給排水、ガス）</li>
+                        <li>鉄筋工事</li>
+                        <li>型枠工事</li>
+                        <li>左官工事</li>
+                        <li>ガラス・サッシ工事</li>
+                        <li>鳶・足場工事</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>企業数：</strong>約19万社（建設業許可業者の大部分を占める）</p>
+                </div>
+            </div>
+
+            <!-- 第7層：職人・技能労働者 -->
+            <div class="hierarchy-layer layer-7">
+                <div class="layer-header">
+                    <div class="layer-title">第7層：職人・技能労働者</div>
+                    <div class="layer-badge">約330万人</div>
+                </div>
+                <div class="layer-description">
+                    <strong>役割：</strong>実際の現場作業を担当する技能者。専門技術を持ち、工事品質の最終責任を担う。<br>
+                    <strong>力関係：</strong>ピラミッドの最下層だが、技能の希少性により需給逼迫。熟練工の不足が深刻化。<br>
+                    <strong>課題：</strong>高齢化（55歳以上が約55%）、若年入職者不足、長時間労働、2024年問題（時間外労働規制）。
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 10px;">
+                    <p><strong>主な職種：</strong></p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                        <div style="background: #ecf0f1; padding: 15px; border-radius: 8px;">大工</div>
+                        <div style="background: #ecf0f1; padding: 15px; border-radius: 8px;">左官</div>
+                        <div style="background: #ecf0f1; padding: 15px; border-radius: 8px;">鉄筋工</div>
+                        <div style="background: #ecf0f1; padding: 15px; border-radius: 8px;">型枠工</div>
+                        <div style="background: #ecf0f1; padding: 15px; border-radius: 8px;">とび職</div>
+                        <div style="background: #ecf0f1; padding: 15px; border-radius: 8px;">塗装工</div>
+                        <div style="background: #ecf0f1; padding: 15px; border-radius: 8px;">配管工</div>
+                        <div style="background: #ecf0f1; padding: 15px; border-radius: 8px;">電気工事士</div>
+                        <div style="background: #ecf0f1; padding: 15px; border-radius: 8px;">設備工</div>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>労働環境：</strong>2024年4月から時間外労働上限規制開始（月45時間、年360時間）</p>
+                    <p><strong>平均年収：</strong>約450万円〜600万円（経験年数による）</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 業務プロセスフロー -->
+        <div class="section">
+            <h2 class="section-title">🔄 建設工事の業務プロセスフロー</h2>
+            <div class="process-flow">
+                <div class="flow-title">発注から竣工までの流れ</div>
+                <div class="flow-diagram">
+                    <div class="flow-box" style="background: #ff6b6b; color: white;">
+                        <strong>1. 企画・計画</strong><br>
+                        発注者による<br>予算・仕様決定
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="flow-box" style="background: #f39c12; color: white;">
+                        <strong>2. 設計</strong><br>
+                        設計事務所<br>基本・実施設計
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="flow-box" style="background: #3498db; color: white;">
+                        <strong>3. 入札・契約</strong><br>
+                        ゼネコン選定<br>請負契約締結
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="flow-box" style="background: #1abc9c; color: white;">
+                        <strong>4. 施工準備</strong><br>
+                        サブコン選定<br>工程表作成
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="flow-box" style="background: #9b59b6; color: white;">
+                        <strong>5. 施工</strong><br>
+                        現場管理<br>工事実施
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="flow-box" style="background: #34495e; color: white;">
+                        <strong>6. 検査・引渡</strong><br>
+                        完成検査<br>物件引渡し
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 契約書の種類 -->
+        <div class="section">
+            <h2 class="section-title">📑 建設業界の契約書類型（網羅版）</h2>
+            <div class="contract-types">
+                <div class="contract-card">
+                    <div class="contract-title">1. 工事請負契約書（元請・発注者間）</div>
+                    <div class="contract-detail">公共工事標準請負契約約款</div>
+                    <div class="contract-detail">民間建設工事標準請負契約約款（甲・乙）</div>
+                    <div class="contract-detail">建設工事請負基本契約書</div>
+                    <div class="contract-detail">記載事項：工事内容、請負代金、工期、支払条件など15項目（建設業法第19条）</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">2. 工事下請基本契約書（元請・下請間）</div>
+                    <div class="contract-detail">建設工事標準下請契約約款</div>
+                    <div class="contract-detail">注文書 + 注文請書のセット方式</div>
+                    <div class="contract-detail">記載事項：下請代金、施工範囲、支払条件など15項目</div>
+                    <div class="contract-detail">2020年10月改正：契約不適合責任、著しく短い工期の禁止</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">3. 設計業務委託契約書</div>
+                    <div class="contract-detail">発注者 ⇔ 設計事務所</div>
+                    <div class="contract-detail">基本設計、実施設計、監理業務</div>
+                    <div class="contract-detail">成果物の著作権、瑕疵担保責任を明記</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">4. 建設コンサルタント業務契約書</div>
+                    <div class="contract-detail">測量、地質調査、構造設計</div>
+                    <div class="contract-detail">官公庁発注が中心</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">5. 資材購入契約書</div>
+                    <div class="contract-detail">鉄筋、セメント、木材、設備機器</div>
+                    <div class="contract-detail">単価契約、数量契約</div>
+                    <div class="contract-detail">価格変動条項（物価スライド）</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">6. 機械賃貸借契約書</div>
+                    <div class="contract-detail">重機レンタル（クレーン、ショベルカー）</div>
+                    <div class="contract-detail">足場リース</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">7. 労務供給契約書</div>
+                    <div class="contract-detail">職人派遣、技能者派遣</div>
+                    <div class="contract-detail">日当・工数ベース支払</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">8. 保証契約書・保険契約書</div>
+                    <div class="contract-detail">履行保証保険</div>
+                    <div class="contract-detail">瑕疵担保責任保険（10年保証）</div>
+                    <div class="contract-detail">工事保険（建設工事保険）</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">9. 変更契約書・追加工事契約書</div>
+                    <div class="contract-detail">設計変更に伴う契約変更</div>
+                    <div class="contract-detail">工期延長契約</div>
+                    <div class="contract-detail">代金増減の精算</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">10. 秘密保持契約書（NDA）</div>
+                    <div class="contract-detail">設計図面、積算情報の保護</div>
+                    <div class="contract-detail">技術情報の機密保持</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">11. 共同企業体（JV）協定書</div>
+                    <div class="contract-detail">複数のゼネコンが共同受注</div>
+                    <div class="contract-detail">責任分担、利益配分を規定</div>
+                </div>
+                <div class="contract-card">
+                    <div class="contract-title">12. 安全衛生管理協定書</div>
+                    <div class="contract-detail">元請・下請間の安全管理ルール</div>
+                    <div class="contract-detail">災害防止協議会設置</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 電子契約の課題と解決策 -->
+        <div class="section">
+            <h2 class="section-title">💻 電子契約で解決できる課題</h2>
+            <div class="challenge-box">
+                <div class="challenge-title">⚠️ 発生している課題（リサーチから類推）</div>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>印紙税負担：</strong>建設業は請負金額が大きく、印紙税が高額（1億円超で20万円）。年間数百万円〜数千万円の負担</li>
+                    <li><strong>契約締結の遅延：</strong>紙の郵送に数日〜1週間。緊急の追加工事契約に対応できない</li>
+                    <li><strong>契約書の管理負担：</strong>年間数百〜数千件の契約書を紙で保管。検索・閲覧に時間がかかる</li>
+                    <li><strong>下請への書面交付義務：</strong>建設業法第19条により契約書の相互交付が義務。郵送コスト・手間</li>
+                    <li><strong>遠隔地との契約：</strong>全国の支店・現場・協力会社との契約で、移動・郵送のコストと時間</li>
+                    <li><strong>2024年問題対応：</strong>時間外労働削減のため、間接業務の効率化が急務</li>
+                    <li><strong>取引先の電子化対応遅れ：</strong>中小サブコン・協力会社が電子契約に未対応。導入の壁</li>
+                </ul>
+            </div>
+            <div class="solution-box">
+                <div class="solution-title">✅ 電子契約による解決策</div>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>印紙税ゼロ：</strong>電子契約は課税文書に該当せず、印紙税が不要。年間数百万円〜数千万円のコスト削減</li>
+                    <li><strong>即日契約締結：</strong>クラウド上でリアルタイム締結。緊急案件にも即対応</li>
+                    <li><strong>契約書の一元管理：</strong>クラウド上で検索・閲覧可能。紙の保管スペース不要</li>
+                    <li><strong>建設業法対応：</strong>2001年4月の建設業法改正により電子契約が正式に認められる。国土交通省ガイドライン準拠で適法</li>
+                    <li><strong>リモート対応：</strong>現場・支店・協力会社と非対面で契約可能。移動時間・コスト削減</li>
+                    <li><strong>業務効率化：</strong>契約書作成〜締結〜保管の工数を約90%削減可能</li>
+                    <li><strong>電帳法対応：</strong>2024年1月から電子取引のデータ保存義務化。電子契約で要件クリア</li>
+                </ul>
+            </div>
+            <div style="background: #e8f5e9; border-left: 5px solid #4caf50; padding: 20px; margin: 20px 0; border-radius: 8px;">
+                <div style="font-size: 1.3em; color: #2e7d32; font-weight: bold; margin-bottom: 10px;">📊 導入効果の試算例（年間契約件数500件の準大手ゼネコン）</div>
+                <table class="matrix-table">
+                    <tr>
+                        <th>項目</th>
+                        <th>従来（紙）</th>
+                        <th>電子契約導入後</th>
+                        <th>削減効果</th>
+                    </tr>
+                    <tr>
+                        <td>印紙税</td>
+                        <td>年間約500万円</td>
+                        <td>0円</td>
+                        <td><strong style="color: #e74c3c;">△500万円</strong></td>
+                    </tr>
+                    <tr>
+                        <td>郵送費</td>
+                        <td>年間約50万円</td>
+                        <td>0円</td>
+                        <td><strong style="color: #e74c3c;">△50万円</strong></td>
+                    </tr>
+                    <tr>
+                        <td>作業時間</td>
+                        <td>1契約30分×500件 = 250時間</td>
+                        <td>1契約5分×500件 = 42時間</td>
+                        <td><strong style="color: #e74c3c;">△208時間</strong></td>
+                    </tr>
+                    <tr>
+                        <td>保管コスト</td>
+                        <td>年間約20万円</td>
+                        <td>約2万円（クラウド）</td>
+                        <td><strong style="color: #e74c3c;">△18万円</strong></td>
+                    </tr>
+                    <tr style="background: #fff3cd;">
+                        <td><strong>合計削減額</strong></td>
+                        <td colspan="2"></td>
+                        <td><strong style="color: #e74c3c; font-size: 1.3em;">年間約570万円 + 208時間</strong></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 契約書AIレビューツールで解決できる課題 -->
+        <div class="section">
+            <h2 class="section-title">🤖 契約書AIレビューツールで解決できる課題</h2>
+            <div class="challenge-box">
+                <div class="challenge-title">⚠️ 発生している課題</div>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>契約書レビューの属人化：</strong>法務担当者の経験・知識に依存。担当者不在時に対応不可</li>
+                    <li><strong>レビュー時間の長期化：</strong>1契約あたり数時間〜数日。案件数が多いと業務が滞留</li>
+                    <li><strong>リスク条項の見落とし：</strong>不利な条項（一方的な損害賠償、支払条件など）の見落とし</li>
+                    <li><strong>建設業法違反リスク：</strong>法定記載事項（15項目）の漏れ、著しく短い工期の設定</li>
+                    <li><strong>下請法違反リスク：</strong>不当な代金減額、支払遅延、不利益変更の見落とし</li>
+                    <li><strong>標準約款との乖離：</strong>自社作成の契約書が国土交通省標準約款と異なり、トラブル発生時に不利</li>
+                    <li><strong>過去契約との整合性：</strong>同じ取引先との過去契約と条件が異なり、トラブルの原因に</li>
+                </ul>
+            </div>
+            <div class="solution-box">
+                <div class="solution-title">✅ AIレビューツールによる解決策</div>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>自動リスク検出：</strong>AIが契約書をスキャンし、不利な条項・リスク条項を自動抽出</li>
+                    <li><strong>建設業法チェック：</strong>法定記載事項15項目の漏れ、著しく短い工期の警告</li>
+                    <li><strong>下請法チェック：</strong>不当な条項（代金減額、支払遅延）を自動検出し警告</li>
+                    <li><strong>レビュー時間90%削減：</strong>数時間 → 数分に短縮。大量の契約書を高速処理</li>
+                    <li><strong>標準約款との比較：</strong>国土交通省標準約款との差分を自動抽出し、修正提案</li>
+                    <li><strong>過去契約との比較：</strong>同一取引先の過去契約と自動比較。条件変更を検知</li>
+                    <li><strong>修正案の自動生成：</strong>リスク条項に対する修正文案をAIが提案</li>
+                    <li><strong>ナレッジ蓄積：</strong>過去のレビュー結果をAIが学習し、精度向上</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 契約書管理サービスで解決できる課題 -->
+        <div class="section">
+            <h2 class="section-title">📂 契約書管理サービスで解決できる課題</h2>
+            <div class="challenge-box">
+                <div class="challenge-title">⚠️ 発生している課題</div>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>契約書の散在：</strong>紙の契約書が支店・現場・本社に分散保管。どこに何があるか不明</li>
+                    <li><strong>検索の困難：</strong>過去の契約書を探すのに数時間〜数日。緊急時に対応不可</li>
+                    <li><strong>更新期限の管理漏れ：</strong>契約更新時期を見逃し、自動更新や契約終了のトラブル</li>
+                    <li><strong>保管スペースの圧迫：</strong>数千〜数万件の契約書を紙で保管。書庫が満杯</li>
+                    <li><strong>情報共有の困難：</strong>契約内容を関係者間で共有できず、認識齟齬が発生</li>
+                    <li><strong>版管理の混乱：</strong>変更契約・追加契約で版が増え、最新版が不明</li>
+                    <li><strong>監査対応の負担：</strong>監査時に契約書を集めるのに膨大な時間</li>
+                    <li><strong>災害時のリスク：</strong>火災・地震で紙の契約書が消失</li>
+                </ul>
+            </div>
+            <div class="solution-box">
+                <div class="solution-title">✅ 契約書管理サービスによる解決策</div>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>一元管理：</strong>全ての契約書をクラウド上で一元管理。支店・現場・本社で共有</li>
+                    <li><strong>全文検索：</strong>契約書の全文検索が可能。数秒で目的の契約書を発見</li>
+                    <li><strong>期限アラート：</strong>更新期限・支払期限を自動通知。管理漏れを防止</li>
+                    <li><strong>保管スペース不要：</strong>クラウド保管でオフィスの書庫が不要。コスト削減</li>
+                    <li><strong>アクセス権限管理：</strong>関係者のみが閲覧可能。機密情報の保護</li>
+                    <li><strong>版管理機能：</strong>変更履歴を自動記録。最新版が一目で分かる</li>
+                    <li><strong>監査対応：</strong>必要な契約書を即座に抽出・出力。監査時間を大幅短縮</li>
+                    <li><strong>災害対策：</strong>クラウドバックアップで契約書が消失しない</li>
+                    <li><strong>ダッシュボード：</strong>契約状況を可視化。契約件数・更新時期を一覧表示</li>
+                    <li><strong>ワークフロー連携：</strong>契約承認フローと連携。契約締結プロセスを自動化</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 力関係マトリクス -->
+        <div class="section">
+            <h2 class="section-title">⚔️ 建設業界の力関係マトリクス（2024-2025年）</h2>
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th>交渉相手</th>
+                        <th>スーパーゼネコン</th>
+                        <th>準大手ゼネコン</th>
+                        <th>サブコン</th>
+                        <th>中小専門工事業者</th>
+                        <th>変化のトレンド</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>発注者</strong></td>
+                        <td style="background: #ffe6e6;">やや不利（工事費高騰）</td>
+                        <td style="background: #ffe6e6;">やや不利</td>
+                        <td style="background: #fff3e0;">中立</td>
+                        <td style="background: #fff3e0;">中立</td>
+                        <td>工事費高騰で発注者の交渉力低下。中野サンプラザ再開発白紙化の事例</td>
+                    </tr>
+                    <tr>
+                        <td><strong>スーパーゼネコン</strong></td>
+                        <td>-</td>
+                        <td style="background: #e8f5e9;">有利</td>
+                        <td style="background: #ffe6e6;"><strong>やや不利（逆転現象）</strong></td>
+                        <td style="background: #fff3e0;">対等</td>
+                        <td><strong>2024年トピック：</strong>サブコン確保難で力関係が逆転。「サブコン優位」の時代に</td>
+                    </tr>
+                    <tr>
+                        <td><strong>準大手ゼネコン</strong></td>
+                        <td style="background: #ffe6e6;">不利</td>
+                        <td>-</td>
+                        <td style="background: #ffe6e6;"><strong>不利（確保困難）</strong></td>
+                        <td style="background: #fff3e0;">対等</td>
+                        <td>大豊建設の赤字事例：サブコンが工事放棄し16億円赤字</td>
+                    </tr>
+                    <tr>
+                        <td><strong>サブコン</strong></td>
+                        <td style="background: #e8f5e9;"><strong>有利（逆転）</strong></td>
+                        <td style="background: #e8f5e9;"><strong>有利</strong></td>
+                        <td>-</td>
+                        <td style="background: #e8f5e9;">有利</td>
+                        <td>人手不足と専門技術の希少性により、サブコンの立場が劇的に強化</td>
+                    </tr>
+                    <tr>
+                        <td><strong>中小専門工事業者</strong></td>
+                        <td style="background: #ffe6e6;">不利</td>
+                        <td style="background: #ffe6e6;">不利</td>
+                        <td style="background: #ffe6e6;">不利</td>
+                        <td>-</td>
+                        <td>重層下請構造により価格圧力。ただし職人不足で需給逼迫</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 20px; background: #fff3cd; padding: 20px; border-radius: 10px;">
+                <strong style="color: #856404;">📈 2024-2025年の力関係変化の要因：</strong>
+                <ul style="margin-left: 30px; margin-top: 10px; color: #856404;">
+                    <li>人手不足の深刻化（特にサブコン・専門工事業者）</li>
+                    <li>2024年4月からの時間外労働規制（働き方改革）</li>
+                    <li>専門技術の希少性（半導体工場、データセンター工事の増加）</li>
+                    <li>建設資材費の高騰（鉄鋼、木材、セメント）</li>
+                    <li>老朽インフラの建て替え需要増加</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 業界の課題とトレンド -->
+        <div class="section">
+            <h2 class="section-title">🔮 業界の課題と今後の展望</h2>
+            
+            <div class="challenge-box">
+                <div class="challenge-title">⚠️ 主要課題（2025年）</div>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>人手不足：</strong>2025年に約21万人の技能労働者が不足すると予測（国土交通省）</li>
+                    <li><strong>高齢化：</strong>55歳以上が約55%、29歳以下が約11%。技術継承が困難</li>
+                    <li><strong>2024年問題：</strong>時間外労働上限規制により、工期遅延・人員不足が深刻化</li>
+                    <li><strong>建設費高騰：</strong>資材費・人件費の上昇により、事業採算の確保が困難に</li>
+                    <li><strong>倒産増加：</strong>2024年上半期の人手不足倒産55件（建設業）。小規模事業者が8割</li>
+                    <li><strong>重層下請構造：</strong>7層のピラミッド構造により、利益の偏在・情報伝達の遅延</li>
+                    <li><strong>長時間労働：</strong>年間2000時間超の労働時間（全産業平均1700時間）</li>
+                </ul>
+            </div>
+
+            <div class="trend-box">
+                <div class="trend-title">🚀 最新トレンドと対策（2024-2025年）</div>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>建設DX：</strong>BIM/CIM、ICT建機、ドローン測量、AIによる生産性向上</li>
+                    <li><strong>i-Construction：</strong>国土交通省主導の生産性向上プロジェクト</li>
+                    <li><strong>電子契約・電子決済：</strong>印紙税削減、業務効率化。導入企業が急増中</li>
+                    <li><strong>週休2日制の推進：</strong>4週8閉所の実現に向けた取り組み</li>
+                    <li><strong>賃上げ：</strong>スーパーゼネコン5社が大卒初任給30万円に引き上げ（2025年）</li>
+                    <li><strong>適正工期の設定：</strong>著しく短い工期の禁止（建設業法改正）</li>
+                    <li><strong>60日手形の是正：</strong>2024年11月から60日超の手形が行政指導対象に</li>
+                    <li><strong>カーボンニュートラル：</strong>環境配慮型建築、再生可能エネルギー事業への参入</li>
+                    <li><strong>海外展開：</strong>スーパーゼネコンのアジア・中東への進出加速</li>
+                    <li><strong>不動産開発：</strong>建設から開発・運営まで一気通貫のビジネスモデル</li>
+                </ul>
+            </div>
+
+            <div class="solution-box">
+                <div class="solution-title">💡 今後の展望（2025-2030年）</div>
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                    <li><strong>建設投資拡大：</strong>2025年度は約75兆円と高水準を維持見込み</li>
+                    <li><strong>再開発ブーム：</strong>バブル期建築物の建て替え・改修需要が増加</li>
+                    <li><strong>データセンター建設：</strong>AI・クラウド需要により大型データセンター工事が急増</li>
+                    <li><strong>半導体工場：</strong>TSMC熊本工場など、国内半導体工場建設ラッシュ</li>
+                    <li><strong>リニア中央新幹線：</strong>2027年開業に向けた工事が本格化</li>
+                    <li><strong>大阪万博：</strong>2025年開催に向けた会場建設（人手不足で遅延懸念）</li>
+                    <li><strong>老朽インフラ更新：</strong>高度成長期のインフラが一斉に更新時期を迎える</li>
+                    <li><strong>自動化・ロボット化：</strong>人手不足を補うため、建設ロボット・自動化技術の導入加速</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 比較表 -->
+        <div class="section">
+            <h2 class="section-title">📈 企業間比較表（2025年3月期決算）</h2>
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th>企業名</th>
+                        <th>分類</th>
+                        <th>売上高（連結）</th>
+                        <th>営業利益</th>
+                        <th>従業員数</th>
+                        <th>平均年収</th>
+                        <th>強み・特徴</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #ffebee;">
+                        <td><strong>鹿島建設</strong></td>
+                        <td>スーパーゼネコン</td>
+                        <td>2兆9,118億円</td>
+                        <td>約1,800億円</td>
+                        <td>約20,000名</td>
+                        <td>約1,100万円</td>
+                        <td>業界首位、土木工事、海外展開</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td><strong>大林組</strong></td>
+                        <td>スーパーゼネコン</td>
+                        <td>2兆6,201億円</td>
+                        <td>約1,500億円</td>
+                        <td>約18,000名</td>
+                        <td>約1,050万円</td>
+                        <td>超高層ビル、都市開発</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td><strong>大成建設</strong></td>
+                        <td>スーパーゼネコン</td>
+                        <td>2兆1,542億円</td>
+                        <td>約1,300億円</td>
+                        <td>約16,000名</td>
+                        <td>約1,000万円</td>
+                        <td>建築・土木バランス、環境技術</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td><strong>清水建設</strong></td>
+                        <td>スーパーゼネコン</td>
+                        <td>2兆0,733億円</td>
+                        <td>約1,200億円</td>
+                        <td>約15,500名</td>
+                        <td>約1,000万円</td>
+                        <td>免震技術、医療施設</td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td><strong>竹中工務店</strong></td>
+                        <td>スーパーゼネコン</td>
+                        <td>1兆4,600億円</td>
+                        <td>-</td>
+                        <td>約13,000名</td>
+                        <td>-</td>
+                        <td>非上場、高層ビル建築</td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td><strong>長谷工コーポレーション</strong></td>
+                        <td>準大手ゼネコン</td>
+                        <td>1兆1,773億円</td>
+                        <td>約800億円</td>
+                        <td>約7,500名</td>
+                        <td>約1,057万円</td>
+                        <td>マンション建築トップ</td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td><strong>前田建設工業</strong></td>
+                        <td>準大手ゼネコン</td>
+                        <td>約4,937億円</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>ダム・トンネル、海外実績</td>
+                    </tr>
+                    <tr style="background: #e3f2fd;">
+                        <td><strong>エクシオグループ</strong></td>
+                        <td>サブコン（通信）</td>
+                        <td>5,948億円</td>
+                        <td>-</td>
+                        <td>約15,874名</td>
+                        <td>-</td>
+                        <td>通信インフラ最大手</td>
+                    </tr>
+                    <tr style="background: #e3f2fd;">
+                        <td><strong>きんでん</strong></td>
+                        <td>サブコン（電気）</td>
+                        <td>約4,000億円</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>電気設備工事最大手</td>
+                    </tr>
+                    <tr style="background: #e8f5e9;">
+                        <td><strong>高砂熱学工業</strong></td>
+                        <td>サブコン（空調）</td>
+                        <td>約3,500億円</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>約1,129万円</td>
+                        <td>空調設備最大手、業界最高年収</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- フッター -->
+        <div style="margin-top: 50px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white; text-align: center;">
+            <p style="font-size: 1.2em; margin-bottom: 10px;"><strong>🏗️ 建設業界 詳細組織図・相関図 2025年版</strong></p>
+            <p style="font-size: 0.9em;">作成日：2025年2月 | データソース：各社有価証券報告書、決算短信、国土交通省資料</p>
+            <p style="font-size: 0.9em; margin-top: 15px;">本資料は公開情報を基に作成しており、最新の情報は各社公式サイトをご確認ください。</p>
+        </div>
+    </div>
+</body>
+</html>
